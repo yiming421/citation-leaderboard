@@ -25,6 +25,26 @@ class InvalidBatchClient(leaderboard.SemanticScholarClient):
 
 
 class CitationLeaderboardTests(unittest.TestCase):
+    def test_proceedings_supplement_yields_to_a_local_note_in_the_same_venue(self):
+        with tempfile.TemporaryDirectory() as directory:
+            docs = Path(directory)
+            assets = docs / "assets" / "data"
+            assets.mkdir(parents=True)
+            catalog = assets / "conference-supplement.csv"
+            catalog.write_text(
+                "venue,ref,title,url,doi,arxiv,area\n"
+                "ECCV2026,0123456789abcdef0000,An Example Paper,"
+                "https://eccv.ecva.net/virtual/2026/poster/7,,2601.12345,others\n"
+            )
+            imported, = leaderboard.scan_notes(docs)
+            self.assertEqual(imported.url, "https://eccv.ecva.net/virtual/2026/poster/7")
+            self.assertEqual(imported.dois, ("10.48550/arxiv.2601.12345",))
+            local = docs / "ECCV2026" / "others" / "example.md"
+            local.parent.mkdir(parents=True)
+            local.write_text("# An Example Paper\n")
+            preferred, = leaderboard.scan_notes(docs)
+            self.assertEqual(preferred.path, "ECCV2026/others/example.md")
+
     def test_catalog_import_uses_one_poster_per_forum_in_paper_tracks(self):
         from import_neurips2026 import GROUP, TRACKS, build_catalog
 

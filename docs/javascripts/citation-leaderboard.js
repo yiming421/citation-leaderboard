@@ -151,6 +151,7 @@
   }
 
   function noteHref(note) {
+    if (/^https:\/\/(?:openaccess\.thecvf\.com\/content\/|eccv\.ecva\.net\/virtual\/|(?:icml|iclr|neurips)\.cc\/virtual\/|doi\.org\/10\.1609\/aaai\.)/.test(note.path)) return note.path;
     if (/^https:\/\/aclanthology\.org\/\d{4}\.acl-(?:long|short)\.[1-9]\d*\/$/.test(note.path)) return note.path;
     if (/^https:\/\/openreview\.net\/forum\?id=[\w-]{10}$/.test(note.path)) return note.path;
     return new URL("../" + note.path.replace(/^\/+/, ""), location.href).href;

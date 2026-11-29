@@ -37,3 +37,22 @@ The [verified version identifiers](../docs/assets/data/neurips2026-versions.csv)
 ## ACL main conference supplements
 
 The [supplemental catalog](../docs/assets/data/acl-main-supplement.csv) lists ACL 2025 and 2026 main-conference long and short papers recovered from the official [2025](https://aclanthology.org/events/acl-2025/) and [2026](https://aclanthology.org/events/acl-2026/) proceedings. The initial scan compared normalized proceedings titles with local note titles and the titles of their matched citation records in the same conference year. It also excluded same-venue matches already represented by the same Semantic Scholar ID. Entries link to the official paper and use its published DOI for citation lookup. Unmatched entries remain in the catalog for later updates.
+
+## Other conference supplements (2026-11-29)
+
+The [supplemental catalog](../docs/assets/data/conference-supplement.csv) adds official paper records missing from the corresponding conference-year notes. Each row links to the official paper, proceedings DOI, or conference poster. Conference counts reflect paper associations; the global leaderboard deduplicates by Semantic Scholar paper ID.
+
+The scan used the [CVF proceedings](https://openaccess.thecvf.com/), the official poster programs at [ECCV](https://eccv.ecva.net/), [ICLR](https://iclr.cc/), [ICML](https://icml.cc/) and [NeurIPS](https://neurips.cc/), and publisher-deposited Crossref records for the [AAAI 2026 technical tracks, volume 40 issues 1–43](https://aaai.org/proceeding/aaai-40-2026/). ICML and NeurIPS include the listed archival position and dataset tracks; journal presentations and workshops were excluded. The [ai-conferences crosswalks](https://huggingface.co/ai-conferences) supplied candidate identifiers. Matching used official titles, local note titles and aliases, unique same-venue indexed titles, or DOI/arXiv identifiers checked against the title. The citation counts come from Semantic Scholar. Unresolved entries stay in the catalog for subsequent runs.
+
+| Conference | Official titles checked | Added to venue rankings | Awaiting citation match |
+| --- | ---: | ---: | ---: |
+| CVPR2025 | 2871 | 1285 | 4 |
+| CVPR2026 | 4042 | 6 | 6 |
+| ICCV2025 | 2701 | 1246 | 166 |
+| ICML2025 | 3331 | 2356 | 50 |
+| ICML2026 | 6554 | 2928 | 2016 |
+| ECCV2024 | 2387 | 1499 | 28 |
+| ECCV2026 | 2834 | 2082 | 393 |
+| ICLR2026 | 5353 | 103 | 7 |
+| NeurIPS2025 | 5824 | 3647 | 125 |
+| AAAI2026 | 4149 | 3019 | 9 |

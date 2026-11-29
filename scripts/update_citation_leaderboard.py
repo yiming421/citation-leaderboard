@@ -276,6 +276,31 @@ def scan_notes(docs_dir: Path) -> list[Note]:
                                   conference=venue, conference_year=year, area="others",
                                   dois=("10.18653/v1/" + identifier,),
                                   external_url=f"https://aclanthology.org/{identifier}/"))
+    supplement = docs_dir / "assets" / "data" / "conference-supplement.csv"
+    if supplement.is_file():
+        existing = {(n.conference, n.title_key) for n in notes}
+        with supplement.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                venue = row["venue"]
+                match = CONFERENCE_RE.fullmatch(venue)
+                if not match or not re.fullmatch(r"[0-9a-f]{20}", row["ref"]):
+                    raise ValueError(f"Invalid conference supplement entry: {row['ref']}")
+                url = urllib.parse.urlsplit(row["url"])
+                if url.scheme != "https" or url.netloc not in {
+                    "openreview.net", "openaccess.thecvf.com", "eccv.ecva.net",
+                    "icml.cc", "iclr.cc", "neurips.cc", "doi.org",
+                }:
+                    raise ValueError(f"Invalid proceedings URL: {row['url']}")
+                key = normalize_title(row["title"])
+                if (venue, key) in existing:
+                    continue
+                identifiers = [row["doi"]] if row["doi"] else []
+                if row["arxiv"]:
+                    identifiers.append("10.48550/arxiv." + row["arxiv"])
+                notes.append(Note(path=f"{venue}/{row['ref']}.md", title=row["title"],
+                                  title_key=key, conference=venue, area=row["area"],
+                                  conference_year=int(match["year"]), dois=tuple(identifiers),
+                                  external_url=row["url"]))
     return notes
 
 
