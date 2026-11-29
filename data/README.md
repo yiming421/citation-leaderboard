@@ -56,3 +56,9 @@ The scan used the [CVF proceedings](https://openaccess.thecvf.com/), the officia
 | ICLR2026 | 5353 | 103 | 7 |
 | NeurIPS2025 | 5824 | 3647 | 125 |
 | AAAI2026 | 4149 | 3019 | 9 |
+
+### Follow-up version matching
+
+The [row-by-row audit](../docs/assets/data/conference-match-audit-20261129.csv) covers all 2,804 pending records from the initial ten-conference scan. It added 1,070 conference associations, identified 103 aliases of existing same-conference notes, and left 1,631 entries pending. The global ranking gained 1,068 unique Semantic Scholar papers and 8,915 citations.
+
+The review compared official author lists and available abstracts with 2022–2026 arXiv metadata, conference and title searches in Semantic Scholar, publisher DOI metadata from Crossref, and OpenAlex records. The audit includes candidate titles, links, matching author counts, title similarity, shared abstract trigrams and overlap (relative to the shorter set), as available. A candidate with a substantially rewritten title needed corroborating authors and abstract text. Counts use verified Semantic Scholar records. Ambiguous records and incomplete API requests are identified individually; unresolved citation counts are blank.
