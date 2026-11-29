@@ -257,6 +257,25 @@ def scan_notes(docs_dir: Path) -> list[Note]:
                     dois=tuple(dict.fromkeys(identifiers)),
                     external_url=f"https://openreview.net/forum?id={forum}",
                 ))
+    supplement = docs_dir / "assets" / "data" / "acl-main-supplement.csv"
+    if supplement.is_file():
+        existing = {(note.conference, note.title_key) for note in notes}
+        with supplement.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                identifier = row["anthology_id"]
+                match = re.fullmatch(r"(\d{4})\.acl-(long|short)\.[1-9]\d*", identifier)
+                if not match:
+                    raise ValueError(f"Invalid ACL Anthology ID: {identifier}")
+                year = int(match[1])
+                venue = f"ACL{year}"
+                title = row["title"]
+                key = normalize_title(title)
+                if (venue, key) in existing:
+                    continue
+                notes.append(Note(path=f"{venue}/{identifier}.md", title=title, title_key=key,
+                                  conference=venue, conference_year=year, area="others",
+                                  dois=("10.18653/v1/" + identifier,),
+                                  external_url=f"https://aclanthology.org/{identifier}/"))
     return notes
 
 
