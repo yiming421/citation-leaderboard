@@ -706,6 +706,8 @@ def refresh_known_papers(
         )
     else:
         requested = sorted(set(paper_ids))
+    # Resume with the stalest records after a rate-limited partial refresh.
+    requested.sort(key=lambda paper_id: cache["papers"].get(paper_id, {}).get("retrieved_at") or "")
     refreshed = 0
     missing: set[str] = set()
     for batch in chunks(requested, BATCH_SIZE):
