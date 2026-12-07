@@ -506,11 +506,19 @@ class SemanticScholarClient:
             if "HTTP 400" in str(error) and "No valid paper ids given" in str(error):
                 return [None] * len(paper_ids)
             raise
-        if not isinstance(payload, list) or len(payload) != len(paper_ids):
-            raise SemanticScholarError(
-                "Semantic Scholar returned an unexpected paper batch response"
-            )
-        return [value if isinstance(value, dict) else None for value in payload]
+        if isinstance(payload, list) and len(payload) == len(paper_ids) and all(
+            item is None or isinstance(item, dict) for item in payload
+        ):
+            return payload
+
+        received = f"{len(payload)} entries" if isinstance(payload, list) else type(payload).__name__
+        detail = f"paper/batch expected {len(paper_ids)} entries, received {received}"
+        if len(paper_ids) <= 1:
+            raise SemanticScholarError(detail)
+        # A short list has no reliable positional correspondence. Discard it.
+        middle = len(paper_ids) // 2
+        print(f"warning: {detail}; retrying in smaller batches", file=sys.stderr)
+        return self.batch_papers(paper_ids[:middle]) + self.batch_papers(paper_ids[middle:])
 
     def match_title(self, title: str, year: int) -> dict[str, Any] | None:
         payload = self.request(

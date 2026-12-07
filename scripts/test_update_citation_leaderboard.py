@@ -357,6 +357,19 @@ title: metadata title
 
         self.assertEqual([len(batch) for batch in client.requested_batches], [500, 500, 1])
 
+    def test_short_batch_retries_without_guessing_missing_positions(self):
+        from unittest.mock import patch
+        client = leaderboard.SemanticScholarClient(None)
+        with patch.object(client, "request", side_effect=[
+            [{"paperId": "wrong"}], [None], [{"paperId": "second"}],
+        ]) as request:
+            self.assertEqual(client.batch_papers(["first", "second"]), [None, {"paperId": "second"}])
+            self.assertEqual([c.kwargs["body"]["ids"] for c in request.call_args_list],
+                             [["first", "second"], ["first"], ["second"]])
+        with patch.object(client, "request", return_value=[]):
+            with self.assertRaises(leaderboard.SemanticScholarError):
+                client.batch_papers(["unresolved"])
+
     def test_all_invalid_identifier_batch_is_treated_as_unmatched(self):
         client = InvalidBatchClient(request_interval=0)
         self.assertEqual(client.batch_papers(["ARXIV:invalid"]), [None])
