@@ -10,7 +10,7 @@
 
 [查看 ICLR 2027 引用排名](https://yiming421.github.io/citation-leaderboard/leaderboard/?conference=ICLR&year=2027) · [下载论文目录（CSV）](https://yiming421.github.io/citation-leaderboard/assets/data/iclr2027.csv)
 
-12 月 18 日的 OpenReview 快照中有 10,876 篇正式录用、19 篇有条件录用。目录含原题名、领域、关键词、PDF、论坛和决定链接，可按 `decision` 筛选。引用榜仅收录匹配到 Semantic Scholar 记录的正式录用论文，预印本引用计入总数。[来源与核验方法](data/README.md#iclr-2027)
+12 月 18 日的 OpenReview 快照中有 10,876 篇正式录用、19 篇有条件录用。目录含原题名、领域、关键词、PDF、论坛和决定链接，可按 `decision` 筛选。引用榜仅收录匹配到 Semantic Scholar 记录的正式录用论文，预印本引用计入总数。[来源与核验方法](data/README.md#iclr-2027) · [12 月 19 日补匹配明细（CSV）](docs/assets/data/iclr2027-match-audit-20261219.csv)
 
 ## NeurIPS 2026
 
