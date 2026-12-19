@@ -25,6 +25,22 @@ class InvalidBatchClient(leaderboard.SemanticScholarClient):
 
 
 class CitationLeaderboardTests(unittest.TestCase):
+    def test_iclr_2027_requires_unconditional_acceptance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            docs = Path(directory)
+            folder = docs / "assets" / "data"
+            folder.mkdir(parents=True)
+            (folder / "iclr2027.csv").write_text(
+                "forum,decision,title,area,arxiv\n"
+                "abcdefghij,Accept,Accepted paper,learning_theory,2609.12345\n"
+                "abcdefghik,Conditional Accept,Pending paper,optimization,\n"
+                "abcdefghil,Reject,Rejected paper,optimization,\n"
+            )
+            note, = leaderboard.scan_notes(docs)
+            self.assertEqual(note.conference, "ICLR2027")
+            self.assertEqual(note.url, "https://openreview.net/forum?id=abcdefghij")
+            self.assertEqual(note.dois, ("10.48550/arxiv.2609.12345",))
+
     def test_proceedings_supplement_yields_to_a_local_note_in_the_same_venue(self):
         with tempfile.TemporaryDirectory() as directory:
             docs = Path(directory)

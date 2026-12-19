@@ -411,7 +411,10 @@
       var selectedYear = year.value;
       var selectedArea = area.value;
       var isEdition = selectedConference === "NeurIPS" && selectedYear === "2026";
-      setText(root, "#ranking-title", isEdition ? "NeurIPS 2026 引用排名" : "论文引用排名");
+      var heading = selectedConference && selectedYear
+        ? selectedConference + " " + selectedYear + " 引用排名"
+        : "论文引用排名";
+      setText(root, "#ranking-title", heading);
       var editionLink = root.querySelector(".edition-link");
       editionLink.href = isEdition ? editionLink.dataset.overviewUrl : editionLink.dataset.editionUrl;
       editionLink.textContent = isEdition ? "查看专题总览 ↗" : "NeurIPS 2026 专题排名 ↗";

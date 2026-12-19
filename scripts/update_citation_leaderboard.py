@@ -301,6 +301,26 @@ def scan_notes(docs_dir: Path) -> list[Note]:
                                   title_key=key, conference=venue, area=row["area"],
                                   conference_year=int(match["year"]), dois=tuple(identifiers),
                                   external_url=row["url"]))
+    iclr = docs_dir / "assets" / "data" / "iclr2027.csv"
+    if iclr.is_file():
+        existing = {(n.conference, n.title_key) for n in notes}
+        with iclr.open(encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["decision"] != "Accept":
+                    continue
+                forum = row["forum"]
+                if not re.fullmatch(r"[\w-]{10}", forum):
+                    raise ValueError(f"Invalid ICLR 2027 forum ID: {forum}")
+                key = normalize_title(row["title"])
+                if ("ICLR2027", key) in existing:
+                    continue
+                notes.append(Note(
+                    path=f"ICLR2027/{forum}.md",
+                    title=row["title"], title_key=key,
+                    conference="ICLR2027", conference_year=2027, area=row["area"],
+                    dois=(f"10.48550/arxiv.{row['arxiv']}",) if row["arxiv"] else (),
+                    external_url=f"https://openreview.net/forum?id={forum}",
+                ))
     return notes
 
 
